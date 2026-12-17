@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>大鹅小冉圣诞快乐~</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            background: radial-gradient(circle at 50% 25%, #245344, #071c19 75%);
+            color: #fff4d4;
+            font-family: system-ui, 'Microsoft YaHei', sans-serif;
+            display: grid;
+            place-items: center;
+            overflow: hidden
+        }
+
+        .card {
+            text-align: center;
+            padding: 24px;
+            position: relative;
+            z-index: 2
+        }
+
+        .star {
+            font-size: 44px;
+            color: #ffe3a1;
+            filter: drop-shadow(0 0 14px gold);
+            animation: glow 1.3s infinite alternate
+        }
+
+        .tree {
+            font-size: clamp(140px, 45vw, 240px);
+            line-height: 1.1;
+            filter: drop-shadow(0 0 24px #2fae76);
+            animation: sway 3s ease-in-out infinite alternate
+        }
+
+        .title {
+            font-size: clamp(30px, 8vw, 52px);
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0 0 18px #f9c778
+        }
+
+        .sub {
+            font-size: 22px;
+            margin: 14px 0
+        }
+
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        .flake {
+            position: absolute;
+            top: -20px;
+            color: white;
+            animation: fall linear infinite;
+            opacity: .8
+        }
+
+        @keyframes fall {
+            to {
+                transform: translate3d(35px, 110vh, 0) rotate(360deg)
+            }
+        }
+
+        @keyframes glow {
+            to {
+                opacity: .5;
+                transform: scale(1.12)
+            }
+        }
+
+        @keyframes sway {
+            to {
+                transform: rotate(2deg)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <main class="card">
+        <div class="star">★</div>
+        <div class="tree" aria-label="圣诞树">🎄</div>
+        <h1 class="title">大鹅小冉圣诞快乐~！</h1>
+        <p class="sub">☕ 嘿嘿嘿我还想出去玩儿~ ✨</p>
+        <p>Merry Christmas 🎁</p>
+    </main>
+    <script>const s = document.getElementById('snow'); for (let i = 0; i < 65; i++) { let e = document.createElement('span'); e.className = 'flake'; e.textContent = i % 3 ? '❄' : '·'; e.style.left = Math.random() * 100 + '%'; e.style.fontSize = 8 + Math.random() * 16 + 'px'; e.style.animationDuration = 5 + Math.random() * 9 + 's'; e.style.animationDelay = -Math.random() * 14 + 's'; s.appendChild(e) }</script>
+</body>
+
+</html>
